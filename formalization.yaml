@@ -1,0 +1,52 @@
+version: v0.4
+project:
+  name: "Erdős Problem 880: A Short, Lean-Verified Proof by Adding One Point to Each Interval"
+  description: >-
+    For an infinite additive basis of exact order two, sums of at most two distinct terms have bounded gaps. For every order of at least three there is a basis whose restricted sums have unbounded gaps. For the explicit family at scale q ≥ 4, the cutoffs for bounded gaps and eventual coverage differ by one precisely for odd q ≥ 9.
+  authors: [C. M. Hong]
+  responsible_maintainers: [C. M. Hong]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11B13"]
+sources:
+  - title: "Erdős Problem 880: A Short, Lean-Verified Proof by Adding One Point to Each Interval"
+    authors: [C. M. Hong]
+    type: paper
+    id: 10.5281/zenodo.25678749
+    location: https://doi.org/10.5281/zenodo.25678749
+    relationship: formalizes
+    license: CC-BY-4.0
+    author_endorsement: participated
+  - title: "Answer to a question by Burr and Erdős on restricted addition, and related results"
+    authors: ["N. Hegyvári","F. Hennecart","A. Plagne"]
+    type: paper
+    location: https://www.cmls.polytechnique.fr/perso/plagne/Erdos-Burr.pdf
+    relationship: background
+  - title: Erdős Problem 880
+    location: https://www.erdosproblems.com/880
+    relationship: background
+related_formalizations:
+  - id: https://zenodo.org/records/25678749
+    relationship: adapts
+    note: Solution.lean adapts Book880.lean from the author's supplement to Lean modules.
+  - id: https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos880.lean
+    relationship: other
+    note: Earlier formalization cited in the paper for comparison. No code dependency.
+status:
+  scope: >-
+    Basis order is minimal for representations with at most h terms. The order-two lemma finds a restricted sum in every sufficiently late pair of consecutive integers. The two cutoffs apply to the specific family defined in the statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: Orchestration AI
+      models: [Orly AI, OpenAI Codex]
+      tool_setup: Lean 4, Mathlib and AI assistance from Orchestration AI, Orly AI, Anthropic and OpenAI.
+  notes: >-
+    C. M. Hong directed the work. AI tools assisted with proofs, literature searches, computation and drafting. OpenAI Codex prepared the module adaptation and comparator files. Individual roles by lemma were not recorded.
+review:
+  status: self-assessed
+  notes: The source archive records the original Lean checks. The Challenge uses placeholders for comparison only. See the workflow for checks of this adaptation.
